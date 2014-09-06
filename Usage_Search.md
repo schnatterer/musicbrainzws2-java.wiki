@@ -110,4 +110,4 @@ You could handle the entity 'as is', in order to print out a list or what else, 
 see http://musicbrainz.org/doc/Next_Generation_Schema/SearchServerXML
 
 
-Whenever you need some more information about an entity, you could perform a [[Lookup|Usage_Lookup#Lookup]].
+Whenever you need some more information about an entity, you could perform a [[Lookup|Usage_Lookup#lookup]].
