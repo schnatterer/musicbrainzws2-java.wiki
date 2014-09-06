@@ -1,25 +1,25 @@
-#summary Some advanced setting notes
-#sidebar TableOfContents
+Some advanced setting notes
 
-= Notes =
+# Notes
 
-== Changing connection parameters or XML Parser ==
+## Changing connection parameters or XML Parser
 
 You could change the Webservice implementation, that means mainly the HTTP client parameters and XML parser, this way:
 
-# make a new Class implementing the org.musicbrainz.webservice.WebService interface. maybe extending org.musicbrainz.webservice.DefaultWebService. (i.e. call it MyWebServiceImplementation).
+* make a new Class implementing the org.musicbrainz.webservice.WebService interface. maybe extending org.musicbrainz.webservice.DefaultWebService. (i.e. call it MyWebServiceImplementation).
 
-# set RUNTIME controllers to use it:
-<code>
+* set RUNTIME controllers to use it:
+``` java
 Controller controller = new Controller();
 controller.setQueryWs(new MyWebServiceImplementation());
 ...
-</code>
+```
 
 remember that annotations reside in a different host domain, so if you change the webservice implementation you should do the same for annotations.
 
-=== Example ===
-<code>(see: org.muscibrainz.junit.unitTests.synopsisUseCase10)
+### Example
+``` java
+(see: org.muscibrainz.junit.unitTests.synopsisUseCase10)
 
 
 String name = "pink floyd";
@@ -39,5 +39,5 @@ artist = new Artist();
 artist.setQueryWs(myQueryWs);
 artist.setAnnotationWs(myAnnotationsWs);
 artist.getComplete(pinkFloyd);
-</code>
+```
   * Automatic links to other wiki pages

@@ -1,53 +1,58 @@
-#summary Some explanation and examples on how to perform searches
-#sidebar TableOfContents
-
-= Search =
+Some explanation and examples on how to perform searches
+# Search
 
 First you have to instantiate a controller:
 
-<code>
-Controller controller = new(Controller);</code>
+``` java
+Controller controller = new(Controller);
+```
 
 then just hit the search:
 
-<code>
-controller.search("queryText");</code>
+``` java
+controller.search("queryText");
+```
 
 and get the results:
 
-<code>
+``` java
 List <searchResult> results;
-results = controller.getFullSearchResultList();</code>
+results = controller.getFullSearchResultList();
+```
 
 the method above hit the server with as many requests are needed, depending on the number of results the query has found.
 
 You could use pagination instead:
 
-<code>
+``` java
 results = controller.getFirstSearchResultPage();
 while (controller.hasMore()) {
    results = controller.getNextSearchResultPage();
-}</code>
+}
+```
 
 
-== Filters ==
+## Filters
 
 to set the number of results per page:
 
-<code>
+``` java
 Long perPage = (long)80;
-controller.getSearchFilter().setLimit(perPage);</code>
+controller.getSearchFilter().setLimit(perPage);
+```
 
 to stop getting results when Score is too Low:
 
-<code>
+``` java
 Long minScore = (long)50;
-controller.getSearchFilter().setMinScore(minScore);</code>
+controller.getSearchFilter().setMinScore(minScore);
+```
 
 Note that the query will always return a full page, also if the score is below the limit you fixed, thid is just a way to break the pagination loop, not really a filter.
 
-=== Example ===
-<code>(see: org.muscibrainz.junit.unitTests.synopsisUseCase1):
+### Example
+``` java
+(see: org.muscibrainz.junit.unitTests.synopsisUseCase1):
 
 To retrieve all the labels with name similar to "EMI":
 
@@ -86,7 +91,8 @@ Release release = new Release();
 
 release.search("date:1990-??-?? AND creditname:pink floyd");
 
-List<ReleaseResultWs2> results  =  release.getFullSearchResultList()</code>
+List<ReleaseResultWs2> results  =  release.getFullSearchResultList()
+```
 
 Please, visit  http://musicbrainz.org/doc/Text_Search_Syntax
 and http://musicbrainz.org/doc/Next_Generation_Schema/SearchServerXML
@@ -104,4 +110,4 @@ You could handle the entity 'as is', in order to print out a list or what else, 
 see http://musicbrainz.org/doc/Next_Generation_Schema/SearchServerXML
 
 
-Whenever you need some more information about an entity, you could perform a [Usage_Lookup#Lookup Lookup].
+Whenever you need some more information about an entity, you could perform a [[Lookup|Usage_Lookup#Lookup]].

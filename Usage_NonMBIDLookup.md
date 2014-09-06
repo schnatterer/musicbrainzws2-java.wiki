@@ -1,21 +1,20 @@
-#summary Some more explanation and examples on how to perform Lookups
-#sidebar TableOfContents
+Some more explanation and examples on how to perform Lookups
 
-= Non MBID Lookups =
+# Non MBID Lookups
 
-[http://musicbrainz.org/doc/XML_Web_Service/Version_2#Non-MBID_Lookups MusicBrainz XML Web Service/Version 2 definition] recognize four specal cases: 
+[[MusicBrainz XML Web Service/Version 2 definition|http://musicbrainz.org/doc/XML_Web_Service/Version_2#Non-MBID_Lookups]] recognize four specal cases: 
 
-  * [http://musicbrainz.org/doc/XML_Web_Service/Version_2#iswc ISWC] returns a list of works.
+  * [[ISWC|http://musicbrainz.org/doc/XML_Web_Service/Version_2#iswc]] returns a list of works.
 
-  * [http://musicbrainz.org/doc/XML_Web_Service/Version_2#puid.2C_isrc ISRC] return a list of recordings
+  * [[ISRC|http://musicbrainz.org/doc/XML_Web_Service/Version_2#puid.2C_isrc]] return a list of recordings
 
-  * [http://musicbrainz.org/doc/XML_Web_Service/Version_2#puid.2C_isrc PUID] return a list of recordings
+  * [[PUID|http://musicbrainz.org/doc/XML_Web_Service/Version_2#puid.2C_isrc]] return a list of recordings
 
-  * [http://musicbrainz.org/doc/XML_Web_Service/Version_2#discid DISCID] returns a list of associated releases
+  * [[DISCID|http://musicbrainz.org/doc/XML_Web_Service/Version_2#discid]] returns a list of associated releases
 
 You could perform ISWC or ISRC lookups using Work or Recording searches:
 
-<code> 
+``` java
 String iswc= "T-010.475.727-8";
   
 Work work = new Work();
@@ -35,7 +34,8 @@ List<RecordingResultWs2> results  = recording.getFullSearchResultList();
 
 for (RecordingResultWs2 rec : results) {
    System.out.println(rec.getRecording().toString());
-}</code>
+}
+```
 
 I think we don't need more.
 
@@ -43,7 +43,7 @@ As a counterpoint, is not actualy possible to search for PUIDS or DISCIDS, so we
 
 To lookup for a PUID:
 
-<code>
+``` java
 String id="96dfb3ee-2f68-b0f9-6fbb-6730b6a5124f";
 Puid controller = new Puid();
          
@@ -62,11 +62,12 @@ puidWs2 = controller.lookUp(puidWs2);
          
 for (RecordingWs2 rec : puidWs2.getRecordings()){
    System.out.println(rec.toString());
-}</code>
+}
+```
 
 To Lookup a DISCID:
 
-<code>
+``` java
 
 String id = "9BHdYEmI5lNjGKqd5hUIc6W3oRc-";
 DiscWs2 disc = new DiscWs2();
@@ -87,9 +88,10 @@ DiscWs2 disc =controller.lookUp(id, null);
 
 for (ReleaseWs2 rel : disc.getReleases()){
   System.out.println(rel.toString());
-}</code>
+}
+```
 
-[http://musicbrainz.org/doc/XML_Web_Service/Version_2#discid DiscID Lookups] not only could look at the releases related to an existing discId, but could also perform a "fuzzy lookup", providing a valid discId and a toc description.
+[[DiscID Lookups|http://musicbrainz.org/doc/XML_Web_Service/Version_2#discid]] not only could look at the releases related to an existing discId, but could also perform a "fuzzy lookup", providing a valid discId and a toc description.
 
 Please refer to 
 
@@ -103,7 +105,7 @@ for details.
 
 Thanks to the creators of libdiscId and libdiscid-java,  *musicbrainzws2-java* could calculate new discids and perform "fuzzy lookup" starting form a tracklist descriptions (see example), in form of an existing track list, a self builded one or a toc string. Is also possible read the toc form a CD in your drive and perform the lookup:
 
-<code>
+``` java
 
 String drive = "D:"; // BE SURE TO USE AN EXISTING DRIVE!!!
 Disc controller = new Disc();
@@ -169,5 +171,6 @@ DiscWs2 disc = new DiscWs2();
                }
              } catch (MBWS2Exception ex) {...}
 
-</code>
+
+```
 The result is a disc object containing a list of releases "that are within a similar distance to the tracklist provided", but never ask to me what this is actualy meaning...

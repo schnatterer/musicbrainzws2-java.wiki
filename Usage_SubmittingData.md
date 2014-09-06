@@ -1,17 +1,16 @@
-#summary Some more explanation and examples on how to submit data
-#sidebar TableOfContents
+Some more explanation and examples on how to submit data
 
-= Submitting data =
+# Submitting data
 
-[http://musicbrainz.org/doc/XML_Web_Service/Version_2#Submitting_data MusicBrainz XML Web Service/Version 2 definition] state you could submit some data.
+[[MusicBrainz XML Web Service/Version 2 definition|http://musicbrainz.org/doc/XML_Web_Service/Version_2#Submitting_data]] state you could submit some data.
 
-First you need to open a valid [http://musicbrainz.org/register User Account], then you need to provvide a valid [http://musicbrainz.org/doc/XML_Web_Service/Version_2#Authentication client identification].
+First you need to open a valid [[User Account|http://musicbrainz.org/register]], then you need to provvide a valid [[client identification|http://musicbrainz.org/doc/XML_Web_Service/Version_2#Authentication]].
 
 Collections could not be created via web service, so you need to visit the http://musicbrainz.org/user/yourUsername/collections page (please, replace yourUsername with your actual MusicBrainz username) to insert at lest one.
 
 To add or remove Releases from an existing collection:
 
-<code>
+``` java
 
         Collection controller = new Collection();
 
@@ -44,11 +43,12 @@ To add or remove Releases from an existing collection:
         for (ReleaseWs2 rel : collection.getReleases())
         {
              System.out.println(rel.toString());
-        }</code>
+        }
+ ```
 
 You could add and remove releases from collections using valid release istances instead of id string:
 
-<code>
+``` java
         Release relc = new Release();
         relc.search("ummagumma");
         List <ReleaseResultWs2>  rr = relc.getFullSearchResultList();
@@ -86,13 +86,14 @@ You could add and remove releases from collections using valid release istances 
         for (ReleaseWs2 rel : collection.getReleases())
         {
              System.out.println(rel.toString());
-        }</code>
+        }
+ ```
 
 To submit UserTags and UserRatings you have different ways:
 
 adding to a single entity via controller:
 
-<code>
+``` java
         Artist controller = new Artist();
 
         controller.getQueryWs().setUsername(username);
@@ -118,10 +119,11 @@ adding to a single entity via controller:
          {
              System.out.println(tag.getName());
          }
-        System.out.println(artist.getUserRating().getAverageRating());</code>
+        System.out.println(artist.getUserRating().getAverageRating());
+ ```
 
 working with the entity and then submit changes:
-<code>
+``` java
         Artist controller = new Artist();
 
         controller.getQueryWs().setUsername(username);
@@ -151,12 +153,13 @@ working with the entity and then submit changes:
          {
              System.out.println(tag.getName());
          }
-        System.out.println(artist.getUserRating().getAverageRating());</code>
+        System.out.println(artist.getUserRating().getAverageRating());
+ ```
 note that in this way you could also clear the user tags and the rating.
 
 You could also build a Submissioon query containing a batch of entities to be submitted for rating or tag purpose:
 
-<code>
+``` java
 UserTagSubmissionWs2 query = new UserTagSubmissionWs2(getQueryWs());
 
 query.addEntity(entity);
@@ -166,8 +169,8 @@ query.addEntity(entityn);
 
 Metadata md = query.submit();
 
-</code>
+```
 
-That’s all!
+Thatâ€™s all!
 
 The Test package contains some more other cases that you might find interesting.

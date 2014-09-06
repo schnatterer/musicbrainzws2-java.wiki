@@ -1,17 +1,16 @@
-#summary Some more explanation and examples on how to perform Lookups
-#sidebar TableOfContents
+Some more explanation and examples on how to perform Lookups
 
-= Lookup =
+# Lookup
 
-According to [http://musicbrainz.org/doc/XML_Web_Service/Version_2#Lookups MusicBrainz XML Web Service/Version 2 definition] you could perform lookUps by an entity whenever you know his ID or, in some special case, [http://musicbrainz.org/doc/XML_Web_Service/Version_2#Non-MBID_Lookups other identifiers ].
+According to [[MusicBrainz XML Web Service/Version 2 definition|http://musicbrainz.org/doc/XML_Web_Service/Version_2#Lookups]] you could perform lookUps by an entity whenever you know his ID or, in some special case, [[other identifiers |http://musicbrainz.org/doc/XML_Web_Service/Version_2#Non-MBID_Lookups]].
 
 In *musicbrainzws2-java* You could perform LookUps with the Id or the Entity instance you get, as an example, in searchResult from searches.
 
-[Usage_NonMBIDLookup#NonMBIDLookup Non MBID Lookups] are handeld via searches (Isrc, Iswc) or additional controllers(DiscId and Puid).
+[[Non MBID Lookups|Usage_NonMBIDLookup#NonMBIDLookup]] are handeld via searches (Isrc, Iswc) or additional controllers(DiscId and Puid).
 
-Lookups in [http://musicbrainz.org/doc/XML_Web_Service/Version_2#Lookups MusicBrainz XML Web Service/Version 2 definition] are limited in terms of 'type' of information and 'quantity' of related entity could retrieve (always 25). If you need more or different, you have to perform [http://musicbrainz.org/doc/XML_Web_Service/Version_2#Browse Browses] instead.
+Lookups in [[MusicBrainz XML Web Service/Version 2 definition|http://musicbrainz.org/doc/XML_Web_Service/Version_2#Lookups]] are limited in terms of 'type' of information and 'quantity' of related entity could retrieve (always 25). If you need more or different, you have to perform [[Browses|http://musicbrainz.org/doc/XML_Web_Service/Version_2#Browse]] instead.
 
-*musicbrainzws2-java* let you don’t mind about, just ask for the information you need and you'll get it in the fewer API call as possible.
+*musicbrainzws2-java* let you donâ€™t mind about, just ask for the information you need and you'll get it in the fewer API call as possible.
 
 As a programmer, you could find the way to force *musicbrainzws2-java* to perform browse instead of lookups or viceversa, or even browse instead of searches (could be very useful in many situations, as for hit a non-MBID Lookup for instance). Have a look to the controllers code and org.musicbrainz.queryWs2.browse package if interested in how to.
 
@@ -19,18 +18,20 @@ As searches, LookUp have a preloaded sets of 'defaults' includes, filters and ot
 
 To perform a LookUp:
 
-<code>
+``` java
 Controller controller = new Controller();
-entity = controller.lookUp(entity);</code>
+entity = controller.lookUp(entity);
+```
 
 or if you prefer to use the Id:
 
-<code>
+``` java
 controller = new Controller();
-entity = controller.lookUp(entity.getId());</code>
+entity = controller.lookUp(entity.getId());
+```
 
-=== Example ===
-<code>
+### Example
+``` java
 (see: org.muscibrainz.junit.unitTests.synopsisUseCase4)
 
 Artist artist = new Artist();
@@ -49,39 +50,43 @@ Artist artist = new Artist();
         ArtistWs2 pinkFloyd= artist.lookUp(pf);
 
         artist = new Artist();
-        pinkFloyd= artist.lookUp(pf.getId());</code>
+        pinkFloyd= artist.lookUp(pf.getId());
+```
 
 In both case, this will perform a LookUp using default parameters. If you need to change something before (the connection parameters as an example), you have to use this other form:
 
-<code>
+``` java
 Controller controller = new Controller();
 ...
 controller.setQueryWs(myWebServiceImplementation);
 ...
 entity = controller.lookUp(entity);
 or
-entity = controller.lookUp(entity.getId());</code>
+entity = controller.lookUp(entity.getId());
+```
 
-=== Subqueries ===
+### Subqueries
 
-Lookup only load informations directly related to the Entity, as detail fields, aliases and relations,  [http://musicbrainz.org/doc/XML_Web_Service/Version_2#Subqueries subqueries] are not executed via lookup call.
+Lookup only load informations directly related to the Entity, as detail fields, aliases and relations,  [[subqueries|http://musicbrainz.org/doc/XML_Web_Service/Version_2#Subqueries]] are not executed via lookup call.
 
 If you want to execute also all the subqueries at the first call, You could  call the getComplete() method:
 
-<code>
+``` java
 Controller controller = new Controller();
 entity = controller.getComplete(entity);
 or 
-entity = controller.getComplete(entity.getId());</code>
+entity = controller.getComplete(entity.getId());
+```
 Sometime is useful hit a Lookup to get a first set of data, then execute subqueries to load the remainder.
 
 To do this, each Controller expose a set of methods to handle subqueries:
 
-<code>
+``` java
 controller.hasMore+RelatedController+s();
 controller.getFull+RelatedController+List();
 controller.getFirst+RelatedController+ListPage();
-controller.getNext+RelatedController+ListPage();</code>
+controller.getNext+RelatedController+ListPage();
+```
 
 where you have to replace +RelatedController+ whit the appropriate controller's name (i.e. hasMoreLabels() and getFullLabelList() for Label).
 
@@ -99,8 +104,9 @@ Note that as a conseguence hasMore+RelatedController+s turn to false.
 
 and so on.
 
-=== Example ===
-<code>(see: org.muscibrainz.junit.unitTests.synopsisUseCase5)
+### Example
+``` java
+(see: org.muscibrainz.junit.unitTests.synopsisUseCase5)
 
 String artistName = "pink floyd";
 
@@ -144,17 +150,19 @@ at the end, get it:
 
 pinkFloyd = artist.getComplete(pinkFloyd);
 or
-pinkFloyd = artist.lookUp(pinkFloyd); </code>
+pinkFloyd = artist.lookUp(pinkFloyd); 
+```
 
 note they are equivalent at this point.
 
 
-=== Subquery Filters ===
+### Subquery Filters
 
 For any subquery you could set filters:
 
-=== Example ===
-<code>(see: org.muscibrainz.junit.unitTests.synopsisUseCase6)
+### Example
+``` java
+(see: org.muscibrainz.junit.unitTests.synopsisUseCase6)
 
 To get Only Releases by type "Album" and status "Official"
 
@@ -166,29 +174,32 @@ To get 50 releases per page:
 artist.getReleaseBrowseFilter().setLimit((long)50);
 
 pinkFloyd = artist.lookUp(pinkFloyd);
-artist.getFullReleaseList();</code>
+artist.getFullReleaseList();
+```
 
 To change the 'Type' of information Lookup and Subqueries returns, you could give different values to the 
 [http://musicbrainz.org/doc/XML_Web_Service/Version_2#inc.3D_arguments_which_affect_subqueries includes parameters].
 
-According [http://musicbrainz.org/doc/XML_Web_Service/Version_2#Subqueries MusicBrainz XML Web Service/Version 2 definition], every Entity could present some 'linked' details as aliases, relations, linked entity and even relations to linked entity (for releases).
+According [[MusicBrainz XML Web Service/Version 2 definition|http://musicbrainz.org/doc/XML_Web_Service/Version_2#Subqueries]], every Entity could present some 'linked' details as aliases, relations, linked entity and even relations to linked entity (for releases).
 
 *musicbrainzws2-java* support all the inc definitions available for LookUp, regardless it uses a LookUp, a Browse or a Search to retrieve the info, plus a little bit more (i.e. annotations).
 
-=== Includes ===
+### Includes
 
 To Ask the controller change the set of information to load via LookUp, you could call:
-<code>
-controller.getIncludes().set+Parameter+(value);</code>
+``` java
+controller.getIncludes().set+Parameter+(value);
+```
 
-=== Example ===
-<code>
-artist.getIncludes().setAliases(true);</code>
+### Example
+``` java
+artist.getIncludes().setAliases(true);
+```
 
 Note that you could ask for different sets of info in subsequent call of the LookUp method:
 
-=== Example ===
-<code>
+### Example
+``` java
 (see: org.muscibrainz.junit.unitTests.synopsisUseCase7)
 
 
@@ -211,22 +222,27 @@ artist.LookUp(pinkFloyd);
         
 artist.getIncludes().setArtistRelations(true);
 artist.getIncludes().setWorkRelations(true);
-artist.LookUp(pinkFloyd);</code>
+artist.LookUp(pinkFloyd);
+```
 
 same for 
 
 
-<code>artist.getComplete(pinkFloyd); </code>
+``` java
+artist.getComplete(pinkFloyd); 
+```
 
 unless it will try to execute subqueries too.
 
 to inform  controller.getComplete() on which subquery execute, you could use the appropriate 
 
-<code>
-controller.getIncludes().set+Parameter+(value); </code>
+``` java
+controller.getIncludes().set+Parameter+(value); 
+```
 
-=== Example ===
-<code>(see: org.muscibrainz.junit.unitTests.synopsisUseCase8)
+### Example
+``` java
+(see: org.muscibrainz.junit.unitTests.synopsisUseCase8)
 
 artist.geIncludes().setReleaseGroups(false);
 artist.getIncludes().setReleases(false);
@@ -238,13 +254,15 @@ artist.getComplete(pinkFloyd);
 
 will perform exactly as
 
-artist.LookUp(pinkFloyd);</code>
+artist.LookUp(pinkFloyd);
+```
 
 again, You could set to true the appropriates parameter first, then 
 hit as many subsequent 
 
-<code>
-artist.getComplete(pinkFloyd);</code>
+``` java
+artist.getComplete(pinkFloyd);
+```
 
 you need.
 
@@ -252,8 +270,9 @@ Includes are awaillable also for subqueries:
 
 controller.get+RelatedController+Includes().set+Parameter+(value);
 
-=== Example ===
-<code>(see: org.muscibrainz.junit.unitTests.synopsisUseCase9)
+### Example
+``` java
+(see: org.muscibrainz.junit.unitTests.synopsisUseCase9)
 
         artist = new Artist();
         
@@ -290,4 +309,5 @@ controller.get+RelatedController+Includes().set+Parameter+(value);
         
         // will complete the release list, but be careful...
         // only the last results reports Recordings and 
-        // ArtistRelations!!!</code>
+        // ArtistRelations!!!
+```
