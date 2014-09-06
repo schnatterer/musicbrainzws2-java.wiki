@@ -6,7 +6,7 @@ According to [[MusicBrainz XML Web Service/Version 2 definition|http://musicbrai
 
 In **musicbrainzws2-java** You could perform LookUps with the Id or the Entity instance you get, as an example, in searchResult from searches.
 
-[[Non MBID Lookups|Usage_NonMBIDLookup#NonMBIDLookup]] are handeld via searches (Isrc, Iswc) or additional controllers(DiscId and Puid).
+[[Non MBID Lookups|Usage_NonMBIDLookup#non-mbid-lookups]] are handeld via searches (Isrc, Iswc) or additional controllers(DiscId and Puid).
 
 Lookups in [[MusicBrainz XML Web Service/Version 2 definition|http://musicbrainz.org/doc/XML_Web_Service/Version_2#Lookups]] are limited in terms of 'type' of information and 'quantity' of related entity could retrieve (always 25). If you need more or different, you have to perform [[Browses|http://musicbrainz.org/doc/XML_Web_Service/Version_2#Browse]] instead.
 
