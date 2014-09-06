@@ -4,15 +4,15 @@ Some more explanation and examples on how to perform Lookups
 
 According to [[MusicBrainz XML Web Service/Version 2 definition|http://musicbrainz.org/doc/XML_Web_Service/Version_2#Lookups]] you could perform lookUps by an entity whenever you know his ID or, in some special case, [[other identifiers |http://musicbrainz.org/doc/XML_Web_Service/Version_2#Non-MBID_Lookups]].
 
-In *musicbrainzws2-java* You could perform LookUps with the Id or the Entity instance you get, as an example, in searchResult from searches.
+In **musicbrainzws2-java** You could perform LookUps with the Id or the Entity instance you get, as an example, in searchResult from searches.
 
 [[Non MBID Lookups|Usage_NonMBIDLookup#NonMBIDLookup]] are handeld via searches (Isrc, Iswc) or additional controllers(DiscId and Puid).
 
 Lookups in [[MusicBrainz XML Web Service/Version 2 definition|http://musicbrainz.org/doc/XML_Web_Service/Version_2#Lookups]] are limited in terms of 'type' of information and 'quantity' of related entity could retrieve (always 25). If you need more or different, you have to perform [[Browses|http://musicbrainz.org/doc/XML_Web_Service/Version_2#Browse]] instead.
 
-*musicbrainzws2-java* let you don’t mind about, just ask for the information you need and you'll get it in the fewer API call as possible.
+**musicbrainzws2-java** let you don’t mind about, just ask for the information you need and you'll get it in the fewer API call as possible.
 
-As a programmer, you could find the way to force *musicbrainzws2-java* to perform browse instead of lookups or viceversa, or even browse instead of searches (could be very useful in many situations, as for hit a non-MBID Lookup for instance). Have a look to the controllers code and org.musicbrainz.queryWs2.browse package if interested in how to.
+As a programmer, you could find the way to force **musicbrainzws2-java** to perform browse instead of lookups or viceversa, or even browse instead of searches (could be very useful in many situations, as for hit a non-MBID Lookup for instance). Have a look to the controllers code and org.musicbrainz.queryWs2.browse package if interested in how to.
 
 As searches, LookUp have a preloaded sets of 'defaults' includes, filters and other parameters, that you could override at runtime, once you instantiate the controller and before the execution of the query.
 
@@ -182,7 +182,7 @@ To change the 'Type' of information Lookup and Subqueries returns, you could giv
 
 According [[MusicBrainz XML Web Service/Version 2 definition|http://musicbrainz.org/doc/XML_Web_Service/Version_2#Subqueries]], every Entity could present some 'linked' details as aliases, relations, linked entity and even relations to linked entity (for releases).
 
-*musicbrainzws2-java* support all the inc definitions available for LookUp, regardless it uses a LookUp, a Browse or a Search to retrieve the info, plus a little bit more (i.e. annotations).
+**musicbrainzws2-java** support all the inc definitions available for LookUp, regardless it uses a LookUp, a Browse or a Search to retrieve the info, plus a little bit more (i.e. annotations).
 
 ### Includes
 
