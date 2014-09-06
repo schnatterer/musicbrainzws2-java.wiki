@@ -103,7 +103,7 @@ http://musicbrainz.org/doc/Disc_ID_Calculation
 
 for details.
 
-Thanks to the creators of libdiscId and libdiscid-java,  *musicbrainzws2-java* could calculate new discids and perform "fuzzy lookup" starting form a tracklist descriptions (see example), in form of an existing track list, a self builded one or a toc string. Is also possible read the toc form a CD in your drive and perform the lookup:
+Thanks to the creators of libdiscId and libdiscid-java,  **musicbrainzws2-java** could calculate new discids and perform "fuzzy lookup" starting form a tracklist descriptions (see example), in form of an existing track list, a self builded one or a toc string. Is also possible read the toc form a CD in your drive and perform the lookup:
 
 ``` java
 
