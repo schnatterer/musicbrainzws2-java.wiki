@@ -1,7 +1,7 @@
 How to use musicbrainzws2-java
 # Concept
 
-*musicbrainzws2-java* make query the MusicBrainz server as easy as:
+**musicbrainzws2-java** make query the MusicBrainz server as easy as:
 
 ``` java
 artist.search("pink floyd");
@@ -46,7 +46,7 @@ or
 collection.removeReleases(releaseId);
 ```
 
-*DISCLAIMER*
+**DISCLAIMER**
 
 The above is not realy the actual sintax, but is not so far, keep on reading!
 
